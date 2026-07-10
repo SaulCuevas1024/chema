@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peto, Yucatán | Ecosistema</title>
+
+<style>
+/* VARIABLES Y RESET */
+:root {7'
+  ww
+    --bg-body: #f4f2eb;
+    --bg-card: #ffffff;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --accent: #b87b32;
+    --accent-hover: #9c6627;
+    --border-radius: 12px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-body);
+    background-image: radial-gradient(#d5d1c5 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem;
+}
+
+/* CONTENEDOR PRINCIPAL - DISEÑO PANTALLA COMPLETA */
+.wrapper {
+    max-width: 1500px;
+    width: 100%;
+    margin: 0 auto;
+    background: var(--bg-card);
+    padding: 4rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+}
+
+/* HEADER */
+.site-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.site-header span {
+    display: block;
+    font-size: 0.9rem;
+    letter-spacing: 0.4rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.site-header h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: #1a1a1a;
+    line-height: 1.1;
+}
+
+.divider {
+    width: 80px;
+    height: 4px;
+    background: var(--accent);
+    margin: 1.5rem auto;
+    border-radius: 2px;
+}
+
+/* NAVEGACIÓN */
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: #faf8f5;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    border: 1px solid #eee;
+    margin-bottom: 4rem;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-size: 1.1rem;
+}
+
+.nav-menu a:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* SECCIONES Y TÍTULOS */
+section {
+    margin-bottom: 5rem;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title::before {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 35px;
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    background: #faf9f6;
+    padding: 2rem;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+}
+
+/* CAJA DE ECONOMÍA */
+.economy-box {
+    background: #ffffff;
+    padding: 3.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #e2ddd3;
+}
+
+/* LAYOUT DE CARDS PANTALLA COMPLETA (Grids horizontales) */
+.places-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.place-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease;
+}
+
+.place-card:nth-child(even) .place-info {
+    order: 2;
+}
+.place-card:nth-child(even) img {
+    order: 1;
+}
+
+.place-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.place-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.place-info h3 {
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    font-size: 1.8rem;
+}
+
+.place-info p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.place-info ul {
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.place-info ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* INFO GRID (Para Tradiciones y Festividades a todo lo ancho) */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.info-card {
+    background: #faf8f5;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    border-top: 4px solid var(--accent);
+    box-shadow: var(--shadow-sm);
+}
+
+.info-card h4 {
+    color: #1a1a1a;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #e2ddd3;
+}
+
+.info-card p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* ---------------------------------------------------
+   LÍNEA DEL TIEMPO Y MAQUETA (INTACTO COMO PEDISTE)
+   --------------------------------------------------- */
+.timeline {
+    position: relative;
+    margin-top: 40px;
+    padding-left: 60px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #c69b41;
+}
+
+.evento {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.evento::before {
+    content: "";
+    position: absolute;
+    left: -48px;
+    top: 10px;
+    width: 18px;
+    height: 18px;
+    background: #c69b41;
+    border-radius: 50%;
+}
+
+.caja {
+    background: #fff7e7;
+    border: 3px solid #c69b41;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.caja h3 {
+    color: #8a6420;
+    margin-bottom: 10px;
+}
+/* --------------------------------------------------- */
+
+/* FOOTER */
+.site-footer {
+    text-align: center;
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid #eee;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 992px) {
+    .wrapper, .economy-box {
+        padding: 2rem;
+    }
+   
+    .place-card {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+   
+    .place-card:nth-child(even) .place-info,
+    .place-card:nth-child(even) img {
+        order: unset;
+    }
+
+    .place-card img {
+        height: 250px;
+    }
+   
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <header class="site-header">
+        <span>Ecosistema</span>
+        <div class="divider"></div>
+        <h1>Peto - Yucatán</h1>
+    </header>
+
+    <nav class="nav-menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#localidades">Localidades</a>
+        <a href="#economia">Economía</a>
+        <a href="#tradiciones">Tradiciones</a>
+        <a href="#festividades">Festividades</a>
+        <a href="#maqueta">Maqueta</a>
+    </nav>
+
+    <main>
+        <section id="inicio">
+            <h2 class="section-title">Introducción y Problemática</h2>
+            <div class="intro-text">
+                <p>Peto es una ciudad y municipio del estado de Yucatán, México, ubicada en la región sur-oriente de la entidad, a aproximadamente 135 km de Mérida. Cuenta con una superficie de 3,136 km² y su relieve es mayormente plano. Es conocida históricamente como la "Corona de la Luna", debido al significado de su nombre en lengua maya (Petug).</p>
+                <br>
+                <p><strong>Problemática Ambiental y Económica:</strong> La disponibilidad de agua superficial en la región es bastante limitada, por lo que la población depende casi en su totalidad de acuíferos subterráneos. Factores críticos como las sequías recurrentes y la falta de fuentes hídricas superficiales afectan directamente a la agricultura (principalmente cultivos de maíz, frijol y sandía) y a la ganadería (bovinos, porcinos y aves de corral). Esta situación genera pérdidas constantes de cosechas, menor producción y severas dificultades económicas para muchas familias locales cuya subsistencia y empleos se sustentan en las actividades del campo.</p>
+            </div>
+        </section>
+
+        <section id="localidades">
+            <h2 class="section-title">Localidades y Sitios de Interés</h2>
+            <div class="places-grid">
+                <article class="place-card">
+                    <div class="place-info">
+                        <h3>Iglesia de San José</h3>
+                        <p>La Iglesia de San José es uno de los monumentos eclesiásticos coloniales más emblemáticos e importantes de Peto. Construida durante la época colonial, se erige como el principal símbolo histórico, arquitectónico y religioso del municipio, atrayendo anualmente a numerosos feligreses y turistas durante la celebración de sus festividades patronales.</p>
+                    </div>
+                    <img src="iglesia_peto.png">
+                </article>
+
+                <article class="place-card">
+                    <div class="place-info">
+                        <h3>Templo de San Antonio</h3>
+                        <p>Este histórico templo de origen colonial forma parte invaluable del patrimonio edificado de la localidad. Su particular arquitectura es un fiel reflejo de la fuerte influencia española durante el virreinato en la península y constituye uno de los atractivos visuales y turísticos más importantes para quienes recorren el centro de Peto.</p>
+                    </div>
+                    <img src="templo_antonio.png">
+                </article>
+
+                <article class="place-card">
+                    <div class="place-info">
+                        <h3>Palacio Municipal</h3>
+                        <p>Ubicado estratégicamente en el corazón de la cabecera municipal, el Palacio Municipal destaca como uno de los edificios civiles más representativos de la comunidad. Además de albergar las oficinas de la administración local, sus explanadas y corredores sirven de punto de encuentro principal para la realización de importantes eventos cívicos, políticos y culturales.</p>
+                    </div>
+                    <img src="palacio municipal.jpg">
+                </article>
+            </div>
+        </section>
+
+        <section id="economia">
+            <h2 class="section-title">Actividad Económica de Peto, Yucatán</h2>
+           
+            <div class="economy-box">
+                <p class="intro-text" style="margin-bottom: 3rem;">La economía de Peto se basa principalmente en la agricultura, la ganadería, la industria, el comercio y el turismo. Estas actividades generan empleo e ingresos para gran parte de la población.</p>
+               
+                <div class="places-grid">
+                    <article class="place-card">
+                        <div class="place-info">
+                            <h3>Agricultura</h3>
+                            <p>Es una de las actividades más importantes del municipio. Los principales cultivos son:</p>
+                            <ul>
+                                <li>Maíz</li>
+                                <li>Frijol</li>
+                                <li>Sandía</li>
+                            </ul>
+                            <p>La agricultura depende en gran medida de las lluvias, por lo que las sequías afectan directamente la producción.</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1599930113854-d6d7fd521f10?auto=format&fit=crop&w=800&q=80" alt="Campo de Maíz y Agricultura">
+                    </article>
+
+                    <article class="place-card">
+                        <div class="place-info">
+                            <h3>Ganadería</h3>
+                            <p>Se crían principalmente:</p>
+                            <ul>
+                                <li>Bovinos (vacas)</li>
+                                <li>Porcinos (cerdos)</li>
+                                <li>Aves de corral</li>
+                            </ul>
+                            <p>Esta actividad es una fuente importante de alimentos y empleo para la región.</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80" alt="Ganadería Bovina">
+                    </article>
+
+                    <article class="place-card">
+                        <div class="place-info">
+                            <h3>Industria y Comercio</h3>
+                            <p><strong>Industria:</strong> Destacan la manufactura de calzado y la confección de prendas de vestir. Estas industrias ayudan a diversificar la economía del municipio.</p>
+                            <p><strong>Comercio:</strong> En Peto existen numerosos establecimientos comerciales dedicados a la venta de alimentos, productos básicos y servicios. El comercio es una de las actividades económicas con mayor participación en el municipio.</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=80" alt="Comercio y mercado local">
+                    </article>
+
+                    <article class="place-card">
+                        <div class="place-info">
+                            <h3>Turismo y Problemática Ambiental</h3>
+                            <p><strong>Turismo:</strong> Los visitantes llegan para conocer la Iglesia de San José, el Templo de San Antonio, sitios arqueológicos cercanos y tradiciones/festividades mayas. Los hoteles y servicios turísticos se concentran principalmente en la cabecera municipal.</p>
+                            <p><strong>Relación con la problemática ambiental:</strong> Las sequías y la poca disponibilidad de agua superficial afectan especialmente a la agricultura y la ganadería, provocando menor producción, pérdida de cosechas y dificultades económicas para muchas familias de Peto.</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=800&q=80" alt="Impacto ambiental y turismo">
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="tradiciones">
+            <h2 class="section-title">Tradiciones</h2>
+            <p class="intro-text" style="margin-bottom: 3rem;">Peto es ampliamente reconocido por la vigorosa conservación de sus profundas raíces de origen maya, las cuales se manifiestan cotidianamente a través de sus prácticas comunitarias, indumentaria tradicional, saberes ancestrales y el uso activo de la lengua materna en la población.</p>
+           
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>1. Radio XEPET</h4>
+                    <p>Es una destacada estación de radio cultural que transmite su programación tanto en lengua maya como en español. Cumple con la invaluable función social de preservar, fortalecer y difundir la identidad y las costumbres indígenas.</p>
+                </div>
+                <div class="info-card">
+                    <h4>2. Cenotes y Aguadas</h4>
+                    <p>Ante la falta de ríos en la superficie, las aguadas y los místicos cenotes de la región no solo constituyen los depósitos naturales esenciales, sino que representan espacios sagrados vinculados a las tradiciones agrarias.</p>
+                </div>
+                <div class="info-card">
+                    <h4>3. Vaquerías y Jaranas</h4>
+                    <p>En estas fiestas tradicionales, los habitantes portan con orgullo los trajes típicos del estado y bailan intrincadas jaranas al compás de orquestas regionales, manteniendo vivos los legados de la identidad yucateca.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="festividades">
+            <h2 class="section-title">Festividades</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>1. Feria Tradicional de Peto</h4>
+                    <p>Organizada entre finales de diciembre y principios de enero, fusiona de forma única los solemnes ritos religiosos de la comunidad con animadas vaquerías, bailes populares y exposiciones artesanales.</p>
+                </div>
+                <div class="info-card">
+                    <h4>2. Virgen de la Estrella</h4>
+                    <p>Durante este periodo festivo, el pueblo entero se reúne para participar activamente en misas solemnes, concurridas procesiones por el centro histórico y espectáculos de fuegos artificiales.</p>
+                </div>
+                <div class="info-card">
+                    <h4>3. San Isidro Labrador</h4>
+                    <p>Celebrada con gran orgullo en el mes de mayo, esta fiesta posee una enorme trascendencia económica y comunitaria en Peto debido a que San Isidro es considerado el santo protector de los campos.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        Peto-Yucatan ISB Secundaria 2026
+    </footer>
+
+</div>
+
+</body>
+</html>
